@@ -1,0 +1,172 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+	background: linear-gradient(160deg, #fdf8f0 0%, #f3e6d3 100%);
+	color: #2b2118;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 3rem 1.25rem;
+}
+
+.station-header {
+	text-align: center;
+	margin-bottom: 2rem;
+}
+
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.brand-badge {
+	background-color: #9e1b32;
+	color: #fff8f0;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	padding: 0.35rem 0.75rem;
+	border-radius: 6px;
+	font-size: 1rem;
+}
+
+.brand-name {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.85rem;
+	font-weight: 700;
+	color: #2b2118;
+}
+
+.brand-sub {
+	margin: 0.45rem 0 0;
+	font-size: 0.9rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #7c5c43;
+}
+
+.menu-bar {
+	width: 100%;
+	max-width: 720px;
+	background-color: #2b2118;
+	border-radius: 12px;
+	box-shadow: 0 12px 28px rgba(43, 33, 24, 0.18);
+	padding: 0 0.75rem;
+}
+
+.menu-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.menu-item {
+	position: relative;
+}
+
+.menu-link {
+	display: block;
+	padding: 1rem 1.35rem;
+	color: #fdf8f0;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 1rem;
+	letter-spacing: 0.03em;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-link::after {
+	content: " \25BE";
+	font-size: 0.75em;
+	opacity: 0.75;
+}
+
+.menu-item:hover > .menu-link,
+.menu-item:focus-within > .menu-link {
+	background-color: #9e1b32;
+	color: #fff;
+}
+
+.dropdown {
+	list-style: none;
+	margin: 0;
+	padding: 0.45rem 0;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	min-width: 220px;
+	background-color: #fffdf9;
+	border: 1px solid #e5d5c0;
+	border-radius: 0 0 10px 10px;
+	box-shadow: 0 14px 28px rgba(43, 33, 24, 0.16);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-6px);
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+	z-index: 10;
+}
+
+.menu-item:hover > .dropdown,
+.menu-item:focus-within > .dropdown {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.dropdown li a {
+	display: block;
+	padding: 0.65rem 1.15rem;
+	color: #3a2c20;
+	text-decoration: none;
+	font-size: 0.94rem;
+	border-left: 3px solid transparent;
+	transition: background-color 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.dropdown li a:hover,
+.dropdown li a:focus {
+	background-color: #f9efe2;
+	border-left-color: #9e1b32;
+	padding-left: 1.4rem;
+	color: #9e1b32;
+	outline: none;
+}
+
+.riddle-card {
+	margin-top: 4.5rem;
+	max-width: 560px;
+	background-color: rgba(255, 253, 249, 0.85);
+	border: 1px solid #e5d5c0;
+	border-radius: 12px;
+	padding: 1.75rem 2rem;
+	text-align: center;
+	box-shadow: 0 6px 18px rgba(43, 33, 24, 0.08);
+}
+
+.riddle-card h1 {
+	margin: 0 0 0.6rem;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.4rem;
+	color: #9e1b32;
+}
+
+.riddle-card p {
+	margin: 0.5rem 0;
+	line-height: 1.55;
+	color: #4f3d2e;
+}
+
+.riddle-card .note {
+	margin-top: 1rem;
+	font-size: 0.88rem;
+	font-style: italic;
+	color: #7c5c43;
+}
