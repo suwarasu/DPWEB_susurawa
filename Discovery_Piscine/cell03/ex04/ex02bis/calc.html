@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>It's over 9000 (jQuery)</title>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: #f1f5f9;
+			font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+		}
+		#calc-form {
+			display: flex;
+			gap: 0.5rem;
+			padding: 1.5rem;
+			background-color: #ffffff;
+			border-radius: 12px;
+			box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+		}
+		input[type="text"], select {
+			padding: 0.6rem 0.8rem;
+			font-size: 1rem;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+		}
+		input[type="submit"] {
+			padding: 0.6rem 1.2rem;
+			font-size: 1rem;
+			font-weight: 600;
+			color: #ffffff;
+			background-color: #2563eb;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+		}
+		input[type="submit"]:hover {
+			background-color: #1d4ed8;
+		}
+	</style>
+</head>
+<body>
+	<form id="calc-form">
+		<input type="text" id="left" placeholder="0" aria-label="Left operand">
+		<select id="operator" aria-label="Operator">
+			<option value="+">+</option>
+			<option value="-">-</option>
+			<option value="*">*</option>
+			<option value="/">/</option>
+			<option value="%">%</option>
+		</select>
+		<input type="text" id="right" placeholder="0" aria-label="Right operand">
+		<input type="submit" value="Try me!">
+	</form>
+
+	<script>
+		$(function () {
+			setInterval(function () {
+				alert("Please, use me...");
+			}, 30000);
+
+			$("#calc-form").on("submit", function (e) {
+				e.preventDefault();
+
+				const leftRaw = $("#left").val().trim();
+				const rightRaw = $("#right").val().trim();
+				const op = $("#operator").val();
+
+				if (!/^\d+$/.test(leftRaw) || !/^\d+$/.test(rightRaw)) {
+					alert("Error :(");
+					return;
+				}
+
+				const a = Number(leftRaw);
+				const b = Number(rightRaw);
+
+				if ((op === "/" || op === "%") && b === 0) {
+					console.log("It's over 9000!");
+					alert("It's over 9000!");
+					return;
+				}
+
+				let result;
+				if (op === "+") result = a + b;
+				else if (op === "-") result = a - b;
+				else if (op === "*") result = a * b;
+				else if (op === "/") result = a / b;
+				else if (op === "%") result = a % b;
+
+				console.log(result);
+				alert(result);
+			});
+		});
+	</script>
+</body>
+</html>
